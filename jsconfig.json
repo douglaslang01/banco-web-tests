@@ -1,0 +1,10 @@
+{
+    "include": [
+        "cypress/**/*.js"
+    ],
+    "compilerOptions": {
+        "types": [
+            "cypress"
+        ]
+    }
+}
