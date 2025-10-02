@@ -1,0 +1,10 @@
+{
+    "valida": {
+        "usuario": "douglas.lang",
+        "senha": "123456"
+    },
+    "invalida": {
+        "usuario": "douglas.lang",
+        "senha": "654321"
+    }
+}

@@ -7,13 +7,15 @@ describe('Login', () => {
 
   it('Login com dados válidos devem permitir entrada no sistema', () => {
     //Action
-    cy.get('#username')
-      .click()
-      .type('douglas.lang')
+    cy.fixture('credenciais').then(credenciais => {
+      cy.get('#username')
+        .click()
+        .type(credenciais.valida.usuario)
 
-    cy.get('#senha')
-      .click()
-      .type('123456', { log: false })
+      cy.get('#senha')
+        .click()
+        .type(credenciais.valida.senha, { log: false })
+    })
 
     cy.contains('button', 'Entrar').click()
 
@@ -23,13 +25,17 @@ describe('Login', () => {
 
   it('Login com dados inválidos devem apresentar mensagem de erro', () => {
     //Action
-    cy.get('#username')
-      .click()
-      .type('douglas.lang')
 
-    cy.get('#senha')
-      .click()
-      .type('654321', { log: false })
+    cy.fixture('credenciais').then(credenciais => {
+      cy.get('#username')
+        .click()
+        .type(credenciais.invalida.usuario)
+
+      cy.get('#senha')
+        .click()
+        .type(credenciais.invalida.senha, { log: false })
+    })
+
 
     cy.contains('button', 'Entrar').click()
 
