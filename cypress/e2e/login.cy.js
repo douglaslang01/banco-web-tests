@@ -4,6 +4,7 @@ describe('Login', () => {
     //Arrange
     cy.visit('http://localhost:4000')
   })
+
   it('Login com dados válidos devem permitir entrada no sistema', () => {
     //Action
     cy.get('#username')
