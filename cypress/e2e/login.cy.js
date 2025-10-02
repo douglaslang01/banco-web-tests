@@ -1,9 +1,10 @@
 
 describe('Login', () => {
-  it('Login com dados válidos devem permitir entrada no sistema', () => {
+  beforeEach(() => {
     //Arrange
     cy.visit('http://localhost:4000')
-
+  })
+  it('Login com dados válidos devem permitir entrada no sistema', () => {
     //Action
     cy.get('#username')
       .click()
@@ -13,9 +14,28 @@ describe('Login', () => {
       .click()
       .type('123456', { log: false })
 
-    cy.get('#login-section > .btn').click()
+    cy.contains('button', 'Entrar').click()
 
     //Assert
     cy.contains('h4', 'Realizar Transferência').should('be.visible')
+  })
+
+  it('Login com dados inválidos devem apresentar mensagem de erro', () => {
+    //Action
+    cy.get('#username')
+      .click()
+      .type('douglas.lang')
+
+    cy.get('#senha')
+      .click()
+      .type('654321', { log: false })
+
+    cy.contains('button', 'Entrar').click()
+
+    //Assert
+    cy.get('.toast')
+      .should('be.visible')
+      .should('have.text', 'Erro no login. Tente novamente.')
+
   })
 })
